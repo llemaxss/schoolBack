@@ -129,7 +129,7 @@ public class UserProfileServiceImpl extends CommonService implements UserProfile
     boolean isUsed = userRoleService.hasAnyRoleType(userProfile.getUser(), profileRoleTypes);
     
     if (isUsed) {
-      log.warn("UserProfile {} is still used by another role, skip deleting", userProfile.getId());
+      log.info("UserProfile {} is still used by another role, skip deleting", userProfile.getId());
       return;
     }
     

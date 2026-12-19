@@ -46,7 +46,7 @@ public enum Permission implements CommonStringEnum {
   // TEACHER //
   CREATE_TEACHER("CREATE_TEACHER"),
   READ_TEACHER("READ_TEACHER"),
-  DELETE_TEACHER("DELETE_TEACHER");
+  DELETE_TEACHER("DELETE_TEACHER"),
   ;
   
   @JsonValue
