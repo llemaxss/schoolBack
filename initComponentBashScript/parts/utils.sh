@@ -70,9 +70,18 @@ function lowercase_first_letter() {
 function add_plural_suffix() {
   local text="$1"
   local last_char="${text: -1}"
+  local last_two="${text: -2}"
 
-  if [ "$last_char" == "s" ]; then
+  if [[
+    "$last_two" == "ss"
+    || "$last_two" == "sh"
+    || "$last_two" == "ch"
+    || "$last_char" == "x"
+    || "$last_char" == "s"
+  ]]; then
     echo "${text}es"
+  elif [[ "$last_char" == "y" ]]; then
+    echo "${text%y}ies"
   else
     echo "${text}s"
   fi

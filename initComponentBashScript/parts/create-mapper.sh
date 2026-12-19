@@ -35,6 +35,15 @@ public final class ${componentName}Mapper {
     
     return model;
   }
+
+  @NotNull
+  public static ${componentName}IdModel toIdModelFromEntity(@NotNull ${componentName} ${componentNameAsCamel}) {
+    ${componentName}IdModel model = new ${componentName}IdModel();
+
+    CommonMapper.mapEntityId(model, ${componentNameAsCamel});
+
+    return model;
+  }
   
   public static void fillEntityBy${componentName}CreateModel(@NotNull ${componentName} ${componentNameAsCamel},
                                                              @NotNull ${componentName}CreateModel model) {
