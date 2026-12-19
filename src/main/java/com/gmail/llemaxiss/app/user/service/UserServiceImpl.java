@@ -68,6 +68,7 @@ public class UserServiceImpl extends CommonService implements UserService {
 
     if (userOptional.isEmpty()) {
       String message = String.format("User by username %s not found", normalizedUsername);
+      
       throw new CommonException(ErrorCode.USER_NOT_FOUND, message);
     }
 
@@ -97,6 +98,7 @@ public class UserServiceImpl extends CommonService implements UserService {
 
     if (userOptional.isEmpty()) {
       String message = String.format("User by id %s not found", id);
+      
       throw new CommonException(ErrorCode.USER_NOT_FOUND, message);
     }
 
@@ -260,6 +262,7 @@ public class UserServiceImpl extends CommonService implements UserService {
     
     if (isExists) {
       String message = String.format("User with username %s already exists", username);
+      
       throw new CommonException(ErrorCode.USER_USERNAME_ALREADY_EXISTS, message);
     }
   }
@@ -270,6 +273,7 @@ public class UserServiceImpl extends CommonService implements UserService {
         "User %s is a default user and cannot be changed, deleted or deactivated",
         user.getId()
       );
+      
       throw new CommonException(ErrorCode.USER_PROTECTED, message);
     }
   }
@@ -280,6 +284,7 @@ public class UserServiceImpl extends CommonService implements UserService {
     
     if (user.getId().equals(currentUserId)) {
       String message = "User cannot delete or deactivate himself";
+      
       throw new CommonException(ErrorCode.USER_SELF_ACTION_FORBIDDEN, message);
     }
   }

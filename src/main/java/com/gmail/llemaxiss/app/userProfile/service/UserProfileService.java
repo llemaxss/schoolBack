@@ -47,4 +47,12 @@ public interface UserProfileService {
    */
   void deleteUserProfile(@NotNull UUID id);
   
+  /**
+   * Deletes the {@link UserProfile}, if its user has no more student, parent or teacher roles.
+   * Otherwise the profile stays, because it is still used by another role
+   *
+   * @param userProfile the user profile to be deleted
+   */
+  void deleteUserProfileIfUnused(@NotNull UserProfile userProfile);
+  
 }

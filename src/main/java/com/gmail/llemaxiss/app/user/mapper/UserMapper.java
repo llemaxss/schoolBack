@@ -4,6 +4,7 @@ import com.gmail.llemaxiss.app._common.mapper.CommonMapper;
 import com.gmail.llemaxiss.app.user.entity.User;
 import com.gmail.llemaxiss.app.user.model.request.UserCreateModel;
 import com.gmail.llemaxiss.app.user.model.request.UserUpdateModel;
+import com.gmail.llemaxiss.app.user.model.response.UserIdModel;
 import com.gmail.llemaxiss.app.user.model.response.UserModel;
 import com.gmail.llemaxiss.app.user.util.UserUtil;
 import jakarta.validation.constraints.NotNull;
@@ -27,6 +28,15 @@ public final class UserMapper {
     );
     
     return userModel;
+  }
+  
+  @NotNull
+  public static UserIdModel toIdModelFromEntity(@NotNull User user) {
+    UserIdModel model = new UserIdModel();
+    
+    CommonMapper.mapEntityId(model, user);
+    
+    return model;
   }
   
   public static void fillEntityByUserCreateModel(@NotNull User user, @NotNull UserCreateModel model) {

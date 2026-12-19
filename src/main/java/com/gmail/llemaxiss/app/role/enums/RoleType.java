@@ -21,7 +21,8 @@ public enum RoleType implements CommonStringEnum {
   TEACHER("TEACHER", SetUtils.emptySet()),
   STUDENT("STUDENT", SetUtils.emptySet()),
   PARENT("PARENT", SetUtils.emptySet()),
-  USER("USER", SetUtils.emptySet());
+  USER("USER", SetUtils.emptySet()),
+  ;
 
   @JsonValue
   private final String id;

@@ -1,5 +1,7 @@
 package com.gmail.llemaxiss.app.userRole.service;
 
+import com.gmail.llemaxiss.app._common.enums.ErrorCode;
+import com.gmail.llemaxiss.app._common.exception.model.response.CommonException;
 import com.gmail.llemaxiss.app._common.service.CommonService;
 import com.gmail.llemaxiss.app.role.entity.Role;
 import com.gmail.llemaxiss.app.role.enums.RoleType;
@@ -7,27 +9,33 @@ import com.gmail.llemaxiss.app.role.service.RoleService;
 import com.gmail.llemaxiss.app.user.entity.User;
 import com.gmail.llemaxiss.app.user.service.UserService;
 import com.gmail.llemaxiss.app.userRole.entity.UserRole;
+import com.gmail.llemaxiss.app.userRole.repository.UserRoleRepository;
 import jakarta.validation.constraints.NotNull;
 
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashSet;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
 
 @RequiredArgsConstructor
+@Slf4j
 @Service
 public class UserRoleServiceImpl extends CommonService implements UserRoleService {
 
   private final UserService userService;
 
   private final RoleService roleService;
+  
+  private final UserRoleRepository userRoleRepository;
 
   /**
    * {@inheritDoc}
@@ -124,7 +132,7 @@ public class UserRoleServiceImpl extends CommonService implements UserRoleServic
   public boolean hasAllRoleTypes(@NotNull User user, @NotNull Collection<RoleType> roleTypes) {
     Set<RoleType> userRoleTypes = getUserRoleTypes(user);
 
-    return roleTypes.containsAll(userRoleTypes);
+    return userRoleTypes.containsAll(roleTypes);
   }
 
   /**
@@ -427,6 +435,96 @@ public class UserRoleServiceImpl extends CommonService implements UserRoleServic
       .stream()
       .map(UserRole::getUser)
       .collect(Collectors.toSet());
+  }
+  
+  /**
+   * {@inheritDoc}
+   */
+  @Override
+  @Transactional
+  public void assignRoleType(@NotNull User user, @NotNull RoleType roleType) {
+    Set<Role> roles = getRolesByTypeOrThrow(roleType);
+    
+    roles.forEach(role ->
+      assignRole(user, role)
+    );
+  }
+  
+  /**
+   * {@inheritDoc}
+   */
+  @Override
+  @Transactional
+  public void assignRole(@NotNull User user, @NotNull Role role) {
+    Optional<UserRole> userRoleOptional = userRoleRepository.findByUserIdAndRoleId(
+      user.getId(), role.getId()
+    );
+    
+    if (userRoleOptional.isPresent()) {
+      log.info("User {} already has role {}", user.getId(), role.getId());
+      return;
+    }
+    
+    UserRole newUserRole = new UserRole();
+    
+    newUserRole.setUser(user);
+    newUserRole.setRole(role);
+    
+    newUserRole = userRoleRepository.save(newUserRole);
+    
+    user.getUserRoles()
+      .add(newUserRole);
+    
+    log.info("Role {} assigned to user {}", role.getId(), user.getId());
+  }
+  
+  /**
+   * {@inheritDoc}
+   */
+  @Override
+  @Transactional
+  public void revokeRoleType(@NotNull User user, @NotNull RoleType roleType) {
+    Set<Role> roles = getRolesByTypeOrThrow(roleType);
+    
+    roles.forEach(role ->
+      revokeRole(user, role)
+    );
+  }
+  
+  /**
+   * {@inheritDoc}
+   */
+  @Override
+  @Transactional
+  public void revokeRole(@NotNull User user, @NotNull Role role) {
+    Optional<UserRole> userRoleOptional = userRoleRepository.findByUserIdAndRoleId(
+      user.getId(), role.getId()
+    );
+    
+    if (userRoleOptional.isEmpty()) {
+      log.info("User {} does not have role {}", user.getId(), role.getId());
+      return;
+    }
+    
+    UserRole userRole = userRoleOptional.get();
+    
+    userRoleRepository.delete(userRole);
+    user.getUserRoles()
+      .remove(userRole);
+    
+    log.info("Role {} revoked from user {}", role.getId(), user.getId());
+  }
+  
+  private Set<Role> getRolesByTypeOrThrow(@NotNull RoleType roleType) {
+    Set<Role> roles = roleService.getRolesByType(roleType);
+    
+    if (CollectionUtils.isEmpty(roles)) {
+      String message = String.format("Roles by type %s not found", roleType);
+      
+      throw new CommonException(ErrorCode.ROLE_NOT_FOUND, message);
+    }
+    
+    return roles;
   }
   
 }

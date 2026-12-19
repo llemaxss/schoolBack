@@ -1,10 +1,12 @@
 package com.gmail.llemaxiss.app.userProfile.mapper;
 
 import com.gmail.llemaxiss.app._common.mapper.CommonMapper;
+import com.gmail.llemaxiss.app.user.mapper.UserMapper;
 import com.gmail.llemaxiss.app.user.model.response.UserIdModel;
 import com.gmail.llemaxiss.app.userProfile.entity.UserProfile;
 import com.gmail.llemaxiss.app.userProfile.model.request.UserProfileCreateModel;
 import com.gmail.llemaxiss.app.userProfile.model.request.UserProfileUpdateModel;
+import com.gmail.llemaxiss.app.userProfile.model.response.UserProfileIdModel;
 import com.gmail.llemaxiss.app.userProfile.model.response.UserProfileModel;
 import jakarta.validation.constraints.NotNull;
 import lombok.AccessLevel;
@@ -19,8 +21,10 @@ public final class UserProfileMapper {
     
     CommonMapper.mapEntityFields(model, userProfile);
     
-    UserIdModel userIdModel = new UserIdModel();
-    CommonMapper.mapEntityId(userIdModel, userProfile.getUser());
+    UserIdModel userIdModel = UserMapper.toIdModelFromEntity(
+      userProfile.getUser()
+    );
+    
     model.setUser(userIdModel);
     
     model.setFirstName(userProfile.getFirstName());
@@ -28,6 +32,15 @@ public final class UserProfileMapper {
     model.setMiddleName(userProfile.getMiddleName());
     model.setDateOfBirth(userProfile.getDateOfBirth());
     model.setGender(userProfile.getGender());
+    
+    return model;
+  }
+  
+  @NotNull
+  public static UserProfileIdModel toIdModelFromEntity(@NotNull UserProfile userProfile) {
+    UserProfileIdModel model = new UserProfileIdModel();
+    
+    CommonMapper.mapEntityId(model, userProfile);
     
     return model;
   }

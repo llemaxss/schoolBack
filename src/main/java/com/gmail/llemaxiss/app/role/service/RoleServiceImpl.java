@@ -39,6 +39,7 @@ public class RoleServiceImpl extends CommonService implements RoleService {
 
     if (roleOptional.isEmpty()) {
       String message = String.format("Role by id %s not found", id);
+      
       throw new CommonException(ErrorCode.ROLE_NOT_FOUND, message);
     }
 
@@ -121,6 +122,7 @@ public class RoleServiceImpl extends CommonService implements RoleService {
     
     if (isExistsByName) {
       String message = String.format("Role with name %s already exists", name);
+      
       throw new CommonException(ErrorCode.ROLE_NAME_ALREADY_EXISTS, message);
     }
   }

@@ -1,0 +1,25 @@
+package com.gmail.llemaxiss.app.student.model.request;
+
+import com.gmail.llemaxiss.app.userProfile.model.request.UserProfileCreateModel;
+import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.NotNull;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.ToString;
+
+@NoArgsConstructor
+@ToString
+@Getter
+@Setter
+@Schema(description = "Request model for creating a new student")
+public class StudentCreateModel {
+  
+  @NotNull
+  @Schema(
+    description = "User profile of the student",
+    requiredMode = Schema.RequiredMode.REQUIRED
+  )
+  private UserProfileCreateModel userProfile;
+  
+}

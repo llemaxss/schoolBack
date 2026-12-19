@@ -12,7 +12,8 @@ import lombok.ToString;
 public enum ContactType implements CommonStringEnum {
   
   PHONE("PHONE"),
-  EMAIL("EMAIL");
+  EMAIL("EMAIL"),
+  ;
   
   @JsonValue
   private final String id;

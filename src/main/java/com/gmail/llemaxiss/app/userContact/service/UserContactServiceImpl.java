@@ -58,6 +58,7 @@ public class UserContactServiceImpl extends CommonService implements UserContact
     
     if (userContactOptional.isEmpty()) {
       String message = String.format("UserContact by id %s not found", id);
+      
       throw new CommonException(ErrorCode.USER_CONTACT_NOT_FOUND, message);
     }
     
@@ -206,6 +207,7 @@ public class UserContactServiceImpl extends CommonService implements UserContact
     
     if (!isValid) {
       String message = String.format("Value is not valid for contact type %s", type);
+      
       throw new CommonException(ErrorCode.USER_CONTACT_VALUE_INVALID, message);
     }
   }
@@ -221,6 +223,7 @@ public class UserContactServiceImpl extends CommonService implements UserContact
         type,
         userProfileId
       );
+      
       throw new CommonException(ErrorCode.USER_CONTACT_ALREADY_EXISTS, message);
     }
   }

@@ -3,12 +3,14 @@ package com.gmail.llemaxiss.app.userProfile.service;
 import com.gmail.llemaxiss.app._common.enums.ErrorCode;
 import com.gmail.llemaxiss.app._common.exception.model.response.CommonException;
 import com.gmail.llemaxiss.app._common.service.CommonService;
+import com.gmail.llemaxiss.app.role.enums.RoleType;
 import com.gmail.llemaxiss.app.user.entity.User;
 import com.gmail.llemaxiss.app.userProfile.entity.UserProfile;
 import com.gmail.llemaxiss.app.userProfile.mapper.UserProfileMapper;
 import com.gmail.llemaxiss.app.userProfile.model.request.UserProfileCreateModel;
 import com.gmail.llemaxiss.app.userProfile.model.request.UserProfileUpdateModel;
 import com.gmail.llemaxiss.app.userProfile.repository.UserProfileRepository;
+import com.gmail.llemaxiss.app.userRole.service.UserRoleService;
 import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -16,6 +18,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 
 @Slf4j
@@ -24,6 +27,8 @@ import java.util.UUID;
 public class UserProfileServiceImpl extends CommonService implements UserProfileService {
   
   private final UserProfileRepository userProfileRepository;
+  
+  private final UserRoleService userRoleService;
   
   /**
    * {@inheritDoc}
@@ -36,6 +41,7 @@ public class UserProfileServiceImpl extends CommonService implements UserProfile
     
     if (userProfileOptional.isEmpty()) {
       String message = String.format("UserProfile by id %s not found", id);
+      
       throw new CommonException(ErrorCode.USER_PROFILE_NOT_FOUND, message);
     }
     
@@ -112,11 +118,30 @@ public class UserProfileServiceImpl extends CommonService implements UserProfile
     log.info("UserProfile deleted successfully with id: {}", id);
   }
   
+  /**
+   * {@inheritDoc}
+   */
+  @Override
+  @Transactional
+  public void deleteUserProfileIfUnused(@NotNull UserProfile userProfile) {
+    Set<RoleType> profileRoleTypes = Set.of(RoleType.STUDENT, RoleType.PARENT, RoleType.TEACHER);
+    
+    boolean isUsed = userRoleService.hasAnyRoleType(userProfile.getUser(), profileRoleTypes);
+    
+    if (isUsed) {
+      log.warn("UserProfile {} is still used by another role, skip deleting", userProfile.getId());
+      return;
+    }
+    
+    deleteUserProfile(userProfile.getId());
+  }
+  
   private void validateExistsByUser(@NotNull UUID userId) {
     boolean isExistsByUser = userProfileRepository.existsByUserId(userId);
     
     if (isExistsByUser) {
       String message = String.format("UserProfile for User %s already exists", userId);
+      
       throw new CommonException(ErrorCode.USER_PROFILE_ALREADY_EXISTS, message);
     }
   }

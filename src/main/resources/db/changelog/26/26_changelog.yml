@@ -8,3 +8,6 @@ databaseChangeLog:
   - include:
       relativeToChangelogFile: true
       file: 10/2610_changelog.yml
+  - include:
+      relativeToChangelogFile: true
+      file: 11/2611_changelog.yml

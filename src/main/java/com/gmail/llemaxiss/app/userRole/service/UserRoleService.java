@@ -380,4 +380,42 @@ public interface UserRoleService {
   @NotNull
   Set<User> getUsersByRole(@NotNull Role role);
   
+  /**
+   * Assigns all {@link Role} of sent {@link RoleType} to {@link User}.
+   * Already assigned roles are skipped.
+   *
+   * @param user     is {@link User} to assign roles to
+   * @param roleType is {@link RoleType} of roles to assign
+   *
+   * @see #assignRole(User, Role)
+   */
+  void assignRoleType(@NotNull User user, @NotNull RoleType roleType);
+  
+  /**
+   * Assigns {@link Role} to {@link User}. Does nothing, if {@link User} already has it
+   *
+   * @param user is {@link User} to assign role to
+   * @param role is {@link Role} to assign
+   */
+  void assignRole(@NotNull User user, @NotNull Role role);
+  
+  /**
+   * Revokes all {@link Role} of sent {@link RoleType} from {@link User}.
+   * Roles that {@link User} does not have are skipped.
+   *
+   * @param user     is {@link User} to revoke roles from
+   * @param roleType is {@link RoleType} of roles to revoke
+   *
+   * @see #revokeRole(User, Role)
+   */
+  void revokeRoleType(@NotNull User user, @NotNull RoleType roleType);
+  
+  /**
+   * Revokes {@link Role} from {@link User}. Does nothing, if {@link User} does not have it
+   *
+   * @param user is {@link User} to revoke role from
+   * @param role is {@link Role} to revoke
+   */
+  void revokeRole(@NotNull User user, @NotNull Role role);
+  
 }

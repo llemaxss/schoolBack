@@ -1,0 +1,10 @@
+databaseChangeLog:
+  - include:
+      relativeToChangelogFile: true
+      file: 261121_1_createStudentTable.yml
+  - include:
+      relativeToChangelogFile: true
+      file: 261121_2_createParentTable.yml
+  - include:
+      relativeToChangelogFile: true
+      file: 261121_3_createTeacherTable.yml

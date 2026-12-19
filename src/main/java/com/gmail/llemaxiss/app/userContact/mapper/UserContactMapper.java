@@ -4,7 +4,9 @@ import com.gmail.llemaxiss.app._common.mapper.CommonMapper;
 import com.gmail.llemaxiss.app.userContact.entity.UserContact;
 import com.gmail.llemaxiss.app.userContact.model.request.UserContactCreateModel;
 import com.gmail.llemaxiss.app.userContact.model.request.UserContactUpdateModel;
+import com.gmail.llemaxiss.app.userContact.model.response.UserContactIdModel;
 import com.gmail.llemaxiss.app.userContact.model.response.UserContactModel;
+import com.gmail.llemaxiss.app.userProfile.mapper.UserProfileMapper;
 import com.gmail.llemaxiss.app.userProfile.model.response.UserProfileIdModel;
 import jakarta.validation.constraints.NotNull;
 import lombok.AccessLevel;
@@ -20,14 +22,25 @@ public final class UserContactMapper {
     
     CommonMapper.mapEntityFields(model, userContact);
     
-    UserProfileIdModel userProfileIdModel = new UserProfileIdModel();
-    CommonMapper.mapEntityId(userProfileIdModel, userContact.getUserProfile());
+    UserProfileIdModel userProfileIdModel = UserProfileMapper.toIdModelFromEntity(
+      userContact.getUserProfile()
+    );
+    
     model.setUserProfile(userProfileIdModel);
     
     model.setType(userContact.getType());
     model.setValue(userContact.getValue());
     model.setIsPrimary(userContact.getIsPrimary());
     model.setComment(userContact.getComment());
+    
+    return model;
+  }
+  
+  @NotNull
+  public static UserContactIdModel toIdModelFromEntity(@NotNull UserContact userContact) {
+    UserContactIdModel model = new UserContactIdModel();
+    
+    CommonMapper.mapEntityId(model, userContact);
     
     return model;
   }

@@ -12,7 +12,8 @@ import lombok.ToString;
 public enum Gender implements CommonStringEnum {
   
   MALE("MALE"),
-  FEMALE("FEMALE");
+  FEMALE("FEMALE"),
+  ;
   
   @JsonValue
   private final String id;
