@@ -5,6 +5,7 @@ import com.gmail.llemaxiss.app._common.exception.model.response.CommonException;
 import com.gmail.llemaxiss.app._common.service.CommonService;
 import com.gmail.llemaxiss.app.role.enums.RoleType;
 import com.gmail.llemaxiss.app.user.entity.User;
+import com.gmail.llemaxiss.app.user.service.UserService;
 import com.gmail.llemaxiss.app.userProfile.entity.UserProfile;
 import com.gmail.llemaxiss.app.userProfile.mapper.UserProfileMapper;
 import com.gmail.llemaxiss.app.userProfile.model.request.UserProfileCreateModel;
@@ -27,6 +28,8 @@ import java.util.UUID;
 public class UserProfileServiceImpl extends CommonService implements UserProfileService {
   
   private final UserProfileRepository userProfileRepository;
+  
+  private final UserService userService;
   
   private final UserRoleService userRoleService;
   
@@ -59,7 +62,7 @@ public class UserProfileServiceImpl extends CommonService implements UserProfile
     
     UserProfile newUserProfile = new UserProfile();
     
-    User user = em.getReference(User.class, model.getUser().getId());
+    User user = userService.getUserById(model.getUser().getId());
     newUserProfile.setUser(user);
     
     UserProfileMapper.fillEntityByUserProfileCreateModel(newUserProfile, model);
@@ -91,7 +94,7 @@ public class UserProfileServiceImpl extends CommonService implements UserProfile
       validateExistsByUser(newUserId);
     }
     
-    User user = em.getReference(User.class, model.getUser().getId());
+    User user = userService.getUserById(model.getUser().getId());
     userProfile.setUser(user);
     
     UserProfileMapper.fillEntityByUserProfileUpdateModel(userProfile, model);

@@ -5,7 +5,7 @@ import com.gmail.llemaxiss.app._common.exception.model.response.CommonException;
 
 import com.gmail.llemaxiss.app.unit._common.CommonServiceImplTest;
 import com.gmail.llemaxiss.app._common.userPorfile.modelFactory.UserProfileModelFactory;
-import com.gmail.llemaxiss.app.user.entity.User;
+import com.gmail.llemaxiss.app.user.service.UserService;
 import com.gmail.llemaxiss.app.userProfile.entity.UserProfile;
 import com.gmail.llemaxiss.app.userProfile.model.request.UserProfileCreateModel;
 import com.gmail.llemaxiss.app.userProfile.model.request.UserProfileUpdateModel;
@@ -36,6 +36,9 @@ public class UserProfileServiceImplTest extends CommonServiceImplTest {
   
   @Mock
   private UserProfileRepository userProfileRepository;
+  
+  @Mock
+  private UserService userService;
   
   @Spy
   @InjectMocks
@@ -68,7 +71,7 @@ public class UserProfileServiceImplTest extends CommonServiceImplTest {
         .thenReturn(false);
       
       when(
-        em.getReference(User.class, userId)
+        userService.getUserById(userId)
       )
         .thenReturn(
           savedUserProfile.getUser()
@@ -304,8 +307,7 @@ public class UserProfileServiceImplTest extends CommonServiceImplTest {
         );
       
       when(
-        em.getReference(
-          User.class,
+        userService.getUserById(
           oldUserProfile.getUser()
             .getId()
         )

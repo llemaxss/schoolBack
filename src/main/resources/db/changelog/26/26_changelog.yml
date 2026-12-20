@@ -11,3 +11,6 @@ databaseChangeLog:
   - include:
       relativeToChangelogFile: true
       file: 11/2611_changelog.yml
+  - include:
+      relativeToChangelogFile: true
+      file: 12/2612_changelog.yml
