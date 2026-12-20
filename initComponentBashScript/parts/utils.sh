@@ -61,6 +61,12 @@ function get_component_name_as_snake() {
   echo "${componentName}" | sed -E 's/([A-Z])/_\L\1/g' | sed 's/^_//'
 }
 
+function get_component_name_as_kebab() {
+  local componentName="$1"
+
+  echo "${componentName}" | sed -E 's/([A-Z])/-\L\1/g' | sed 's/^-//'
+}
+
 function lowercase_first_letter() {
   local text="$1"
 

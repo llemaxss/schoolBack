@@ -10,11 +10,11 @@ function create_controller() {
   local componentNameByWords
   componentNameByWords=$(get_component_name_by_words "${componentName}" "upper")
 
-  local componentNameAsSnake
-  componentNameAsSnake=$(get_component_name_as_snake "${componentName}" "upper")
+  local componentNameAsKebab
+  componentNameAsKebab=$(get_component_name_as_kebab "${componentName}")
 
-  local componentNameAsSnakePlural
-  componentNameAsSnakePlural=$(add_plural_suffix "${componentNameAsSnake}")
+  local componentNameAsKebabPlural
+  componentNameAsKebabPlural=$(add_plural_suffix "${componentNameAsKebab}")
 
   mkdir -p "${componentPath}"
 
@@ -45,7 +45,7 @@ import static ${javaAppPackagePath}._common.component.AppProperty.API_URL_PART;
 @SecurityRequirement(name = OpenApiConfig.BEARER_AUTH)
 public class ${componentName}Controller extends CommonController {
   
-  public static final String URL = API_URL_PART + "/${componentNameAsSnakePlural}";
+  public static final String URL = API_URL_PART + "/${componentNameAsKebabPlural}";
   
   private final ${componentName}Service ${componentNameAsCamel}Service;
   
