@@ -19,6 +19,7 @@ import ${javaAppPackagePath}._common.mapper.CommonMapper;
 import ${javaAppPackagePath}.${componentNameAsCamel}.entity.${componentName};
 import ${javaAppPackagePath}.${componentNameAsCamel}.model.request.${componentName}CreateModel;
 import ${javaAppPackagePath}.${componentNameAsCamel}.model.request.${componentName}UpdateModel;
+import ${javaAppPackagePath}.${componentNameAsCamel}.model.response.${componentName}IdModel;
 import ${javaAppPackagePath}.${componentNameAsCamel}.model.response.${componentName}Model;
 import jakarta.validation.constraints.NotNull;
 import lombok.AccessLevel;
