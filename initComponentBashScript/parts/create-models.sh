@@ -66,7 +66,6 @@ import lombok.ToString;
 @Setter
 @Schema(description = "Request model for creating a new ${componentNameByWords}")
 public class ${componentName}CreateModel {
-
 }
 EOF
   fi
@@ -100,7 +99,6 @@ import lombok.ToString;
 @Setter
 @Schema(description = "Request model for updating an existing ${componentNameByWords}")
 public class ${componentName}UpdateModel {
-
 }
 EOF
   fi
@@ -169,7 +167,6 @@ import lombok.ToString;
 @Setter
 @Schema(description = "Response model containing ${componentNameByWords} information")
 public class ${componentName}Model extends CommonEntityModel {
-
 }
 EOF
   fi

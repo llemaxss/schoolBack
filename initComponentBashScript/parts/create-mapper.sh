@@ -47,12 +47,10 @@ public final class ${componentName}Mapper {
   
   public static void fillEntityBy${componentName}CreateModel(@NotNull ${componentName} ${componentNameAsCamel},
                                                              @NotNull ${componentName}CreateModel model) {
-    
   }
   
   public static void fillEntityBy${componentName}UpdateModel(@NotNull ${componentName} ${componentNameAsCamel},
                                                              @NotNull ${componentName}UpdateModel model) {
-    
   }
   
 }

@@ -35,7 +35,6 @@ import static ${javaAppPackagePath}._common.component.AppProperty.TABLE_PREFIX;
 @Entity
 @Table(name = TABLE_PREFIX + "${componentNameAsSnake}")
 public class ${componentName} extends CommonEntity {
-
 }
 EOF
   fi

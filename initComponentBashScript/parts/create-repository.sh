@@ -21,7 +21,6 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface ${componentName}Repository extends CommonRepository<${componentName}> {
-
 }
 EOF
   fi
