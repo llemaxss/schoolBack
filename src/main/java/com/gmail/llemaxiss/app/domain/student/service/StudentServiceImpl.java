@@ -3,14 +3,11 @@ package com.gmail.llemaxiss.app.domain.student.service;
 import com.gmail.llemaxiss.app._common.enums.ErrorCode;
 import com.gmail.llemaxiss.app._common.exception.model.response.CommonException;
 import com.gmail.llemaxiss.app._common.service.CommonService;
-import com.gmail.llemaxiss.app.domain.role.enums.RoleType;
 import com.gmail.llemaxiss.app.domain.student.entity.Student;
+import com.gmail.llemaxiss.app.domain.student.mapper.StudentMapper;
 import com.gmail.llemaxiss.app.domain.student.model.request.StudentCreateModel;
 import com.gmail.llemaxiss.app.domain.student.repository.StudentRepository;
-import com.gmail.llemaxiss.app.domain.user.entity.User;
 import com.gmail.llemaxiss.app.domain.userProfile.entity.UserProfile;
-import com.gmail.llemaxiss.app.domain.userProfile.service.UserProfileService;
-import com.gmail.llemaxiss.app.domain.userRole.service.UserRoleService;
 import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -26,10 +23,6 @@ import java.util.UUID;
 public class StudentServiceImpl extends CommonService implements StudentService {
   
   private final StudentRepository studentRepository;
-  
-  private final UserProfileService userProfileService;
-  
-  private final UserRoleService userRoleService;
   
   /**
    * {@inheritDoc}
@@ -55,15 +48,14 @@ public class StudentServiceImpl extends CommonService implements StudentService 
   @Override
   @NotNull
   @Transactional
-  public Student createStudent(@NotNull StudentCreateModel model) {
-    UserProfile userProfile = userProfileService.createUserProfile(model.getUserProfile());
-    
+  public Student createStudent(@NotNull UserProfile userProfile, @NotNull StudentCreateModel model) {
     Student student = new Student();
+    
+    StudentMapper.fillEntityByStudentCreateModel(student, model);
+    
     student.setUserProfile(userProfile);
     
     student = studentRepository.save(student);
-    
-    userRoleService.assignRoleType(userProfile.getUser(), RoleType.STUDENT);
     
     log.info("Student created successfully with id: {}", student.getId());
     
@@ -80,14 +72,7 @@ public class StudentServiceImpl extends CommonService implements StudentService 
     
     Student student = getStudentById(id);
     
-    UserProfile userProfile = student.getUserProfile();
-    User user = userProfile.getUser();
-    
     studentRepository.delete(student);
-    
-    userRoleService.revokeRoleType(user, RoleType.STUDENT);
-    
-    userProfileService.deleteUserProfileIfUnused(userProfile);
     
     log.info("Student deleted successfully with id: {}", id);
   }

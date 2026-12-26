@@ -10,6 +10,7 @@ import com.gmail.llemaxiss.app.domain.teacher.mapper.TeacherMapper;
 import com.gmail.llemaxiss.app.domain.teacher.model.request.TeacherCreateModel;
 import com.gmail.llemaxiss.app.domain.teacher.model.response.TeacherModel;
 import com.gmail.llemaxiss.app.domain.teacher.service.TeacherService;
+import com.gmail.llemaxiss.app.manager.teacher.TeacherManager;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -50,6 +51,8 @@ public class TeacherController extends CommonController {
   
   private final TeacherService teacherService;
   
+  private final TeacherManager teacherManager;
+  
   @PostMapping
   @RequirePermission(Permission.CREATE_TEACHER)
   @Operation(
@@ -75,7 +78,7 @@ public class TeacherController extends CommonController {
     )
   })
   public ResponseEntity<TeacherModel> createTeacher(@Valid @RequestBody TeacherCreateModel model) {
-    Teacher teacher = teacherService.createTeacher(model);
+    Teacher teacher = teacherManager.createTeacher(model);
     
     TeacherModel teacherModel = TeacherMapper.toModelFromEntity(teacher);
     
@@ -154,7 +157,7 @@ public class TeacherController extends CommonController {
     )
     @PathVariable(name = "id") @NotNull UUID id
   ) {
-    teacherService.deleteTeacher(id);
+    teacherManager.deleteTeacher(id);
     
     return ResponseEntity.noContent()
       .build();

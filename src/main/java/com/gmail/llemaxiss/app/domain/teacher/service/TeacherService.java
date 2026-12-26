@@ -1,8 +1,8 @@
 package com.gmail.llemaxiss.app.domain.teacher.service;
 
-import com.gmail.llemaxiss.app.domain.role.enums.RoleType;
 import com.gmail.llemaxiss.app.domain.teacher.entity.Teacher;
 import com.gmail.llemaxiss.app.domain.teacher.model.request.TeacherCreateModel;
+import com.gmail.llemaxiss.app.domain.userProfile.entity.UserProfile;
 import jakarta.validation.constraints.NotNull;
 
 import java.util.UUID;
@@ -20,19 +20,18 @@ public interface TeacherService {
   Teacher getTeacherById(@NotNull UUID id);
   
   /**
-   * Creates a new {@link Teacher} together with a new user profile
-   * and assigns the {@link RoleType#TEACHER} role to the user
+   * Creates a new {@link Teacher}
    *
-   * @param model the creation request model
+   * @param userProfile the already created user profile of the student
+   * @param model       the creation request model
    *
    * @return the created {@link Teacher} entity
    */
   @NotNull
-  Teacher createTeacher(@NotNull TeacherCreateModel model);
+  Teacher createTeacher(@NotNull UserProfile userProfile, @NotNull TeacherCreateModel model);
   
   /**
-   * Deletes a {@link Teacher} by its id and revokes the {@link RoleType#TEACHER} role from the user
-   * and deletes the user profile, if it is not used by another role
+   * Deletes a {@link Teacher} by its id
    *
    * @param id the teacher id
    */

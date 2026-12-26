@@ -10,7 +10,7 @@ import com.gmail.llemaxiss.app.domain.parent.entity.Parent;
 import com.gmail.llemaxiss.app.domain.parent.mapper.ParentMapper;
 import com.gmail.llemaxiss.app.domain.parent.model.request.ParentCreateModel;
 import com.gmail.llemaxiss.app.domain.parent.model.response.ParentModel;
-import com.gmail.llemaxiss.app.domain.studentParent.manager.StudentParentManager;
+import com.gmail.llemaxiss.app.manager.parent.ParentManager;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -51,7 +51,7 @@ public class ParentController extends CommonController {
   
   private final ParentService parentService;
   
-  private final StudentParentManager studentParentManager;
+  private final ParentManager parentManager;
   
   @PostMapping
   @RequirePermission(Permission.CREATE_PARENT)
@@ -78,7 +78,7 @@ public class ParentController extends CommonController {
     )
   })
   public ResponseEntity<ParentModel> createParent(@Valid @RequestBody ParentCreateModel model) {
-    Parent parent = parentService.createParent(model);
+    Parent parent = parentManager.createParent(model);
     
     ParentModel parentModel = ParentMapper.toModelFromEntity(parent);
     
@@ -157,7 +157,7 @@ public class ParentController extends CommonController {
     )
     @PathVariable(name = "id") @NotNull UUID id
   ) {
-    studentParentManager.deleteParent(id);
+    parentManager.deleteParent(id);
     
     return ResponseEntity.noContent()
       .build();

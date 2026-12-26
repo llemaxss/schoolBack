@@ -171,9 +171,24 @@ public class UserContactServiceImpl extends CommonService implements UserContact
     
     UserContact userContact = getUserContactById(id);
     
-    userContactRepository.delete(userContact);
+    removeUserContact(userContact);
     
     log.info("UserContact deleted successfully with id: {}", id);
+  }
+  
+  /**
+   * {@inheritDoc}
+   */
+  @Override
+  @Transactional
+  public void deleteUserContactsByUserProfileId(@NotNull UUID userProfileId) {
+    List<UserContact> userContacts = getUserContactsByUserProfileId(userProfileId);
+    
+    userContacts.forEach(this::removeUserContact);
+  }
+  
+  private void removeUserContact(@NotNull UserContact userContact) {
+    userContactRepository.delete(userContact);
   }
   
   /**

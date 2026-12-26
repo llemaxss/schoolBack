@@ -62,4 +62,11 @@ public interface UserContactService {
    */
   void deleteUserContact(@NotNull UUID id);
   
+  /**
+   * Deletes all {@link UserContact} of the user profile.
+   *
+   * @param userProfileId the user profile id
+   */
+  void deleteUserContactsByUserProfileId(@NotNull UUID userProfileId);
+  
 }

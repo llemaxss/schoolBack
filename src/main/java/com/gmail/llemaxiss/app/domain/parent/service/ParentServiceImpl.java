@@ -3,14 +3,11 @@ package com.gmail.llemaxiss.app.domain.parent.service;
 import com.gmail.llemaxiss.app._common.enums.ErrorCode;
 import com.gmail.llemaxiss.app._common.exception.model.response.CommonException;
 import com.gmail.llemaxiss.app._common.service.CommonService;
+import com.gmail.llemaxiss.app.domain.parent.mapper.ParentMapper;
 import com.gmail.llemaxiss.app.domain.parent.repository.ParentRepository;
-import com.gmail.llemaxiss.app.domain.role.enums.RoleType;
 import com.gmail.llemaxiss.app.domain.parent.entity.Parent;
 import com.gmail.llemaxiss.app.domain.parent.model.request.ParentCreateModel;
-import com.gmail.llemaxiss.app.domain.user.entity.User;
 import com.gmail.llemaxiss.app.domain.userProfile.entity.UserProfile;
-import com.gmail.llemaxiss.app.domain.userProfile.service.UserProfileService;
-import com.gmail.llemaxiss.app.domain.userRole.service.UserRoleService;
 import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -26,10 +23,6 @@ import java.util.UUID;
 public class ParentServiceImpl extends CommonService implements ParentService {
 
   private final ParentRepository parentRepository;
-  
-  private final UserProfileService userProfileService;
-  
-  private final UserRoleService userRoleService;
   
   /**
    * {@inheritDoc}
@@ -55,15 +48,14 @@ public class ParentServiceImpl extends CommonService implements ParentService {
   @Override
   @NotNull
   @Transactional
-  public Parent createParent(@NotNull ParentCreateModel model) {
-    UserProfile userProfile = userProfileService.createUserProfile(model.getUserProfile());
-    
+  public Parent createParent(@NotNull UserProfile userProfile, @NotNull ParentCreateModel model) {
     Parent parent = new Parent();
+    
+    ParentMapper.fillEntityByParentCreateModel(parent, model);
+    
     parent.setUserProfile(userProfile);
     
     parent = parentRepository.save(parent);
-    
-    userRoleService.assignRoleType(userProfile.getUser(), RoleType.PARENT);
     
     log.info("Parent created successfully with id: {}", parent.getId());
     
@@ -80,14 +72,7 @@ public class ParentServiceImpl extends CommonService implements ParentService {
     
     Parent parent = getParentById(id);
     
-    UserProfile userProfile = parent.getUserProfile();
-    User user = userProfile.getUser();
-    
     parentRepository.delete(parent);
-    
-    userRoleService.revokeRoleType(user, RoleType.PARENT);
-    
-    userProfileService.deleteUserProfileIfUnused(userProfile);
     
     log.info("Parent deleted successfully with id: {}", id);
   }
