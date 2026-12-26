@@ -27,7 +27,7 @@ package ${javaDomainPackagePath}.${componentNameAsCamel}.controller;
 
 import ${javaAppPackagePath}._common.config.OpenApiConfig;
 import ${javaAppPackagePath}._common.controller.CommonController;
-import $javaDomainPackagePath}.${componentNameAsCamel}.service.${componentName}Service;
+import ${javaDomainPackagePath}.${componentNameAsCamel}.service.${componentName}Service;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
