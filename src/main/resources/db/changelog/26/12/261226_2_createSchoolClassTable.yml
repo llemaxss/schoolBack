@@ -1,0 +1,78 @@
+databaseChangeLog:
+  - changeSet:
+      id: 261226_2_createSchoolClassTable
+      author: llemaxss
+      comment: Create school class table
+
+      changes:
+        - createTable:
+            tableName: school_school_class
+            columns:
+              # common fields #
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_school_class
+                    nullable: false
+              - column:
+                  name: version
+                  type: bigint
+                  defaultValueNumeric: 1
+                  constraints:
+                    nullable: false
+              - column:
+                  name: create_ts
+                  type: timestamp with time zone
+                  defaultValueComputed: current_timestamp
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_by
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: update_ts
+                  type: timestamp with time zone
+              - column:
+                  name: updated_by
+                  type: varchar(255)
+              - column:
+                  name: delete_ts
+                  type: timestamp with time zone
+              - column:
+                  name: deleted_by
+                  type: varchar(255)
+
+              # other fields #
+              - column:
+                  name: academic_year_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_school_class_to_academic_year
+                    references: school_academic_year(id)
+              - column:
+                  name: number
+                  type: integer
+                  constraints:
+                    nullable: false
+              - column:
+                  name: letter
+                  type: varchar(1)
+                  constraints:
+                    nullable: false
+
+        # indexes #
+        - sql:
+            sql: |
+              CREATE UNIQUE INDEX IF NOT EXISTS idx_unique_school_class_year_number_letter
+              ON school_school_class (academic_year_id, number, letter)
+              WHERE delete_ts IS NULL;
+
+      # rollback #
+      rollback:
+        - dropTable:
+            tableName: school_school_class

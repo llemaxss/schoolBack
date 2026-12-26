@@ -6,7 +6,7 @@ plugins {
 }
 
 group = 'com.gmail.llemaxiss'
-version = '1.12.2'
+version = '1.13.0'
 description = 'schoolBack'
 
 java {

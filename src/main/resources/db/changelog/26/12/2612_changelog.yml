@@ -5,3 +5,6 @@ databaseChangeLog:
   - include:
       relativeToChangelogFile: true
       file: 261226_1_createAcademicYearTable.yml
+  - include:
+      relativeToChangelogFile: true
+      file: 261226_2_createSchoolClassTable.yml
