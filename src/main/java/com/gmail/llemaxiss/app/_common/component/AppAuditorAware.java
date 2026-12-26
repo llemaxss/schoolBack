@@ -1,6 +1,6 @@
 package com.gmail.llemaxiss.app._common.component;
 
-import com.gmail.llemaxiss.app.role.enums.RoleType;
+import com.gmail.llemaxiss.app.domain.role.enums.RoleType;
 import org.springframework.data.domain.AuditorAware;
 import org.springframework.lang.NonNull;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;

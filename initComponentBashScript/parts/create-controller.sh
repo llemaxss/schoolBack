@@ -3,6 +3,7 @@
 function create_controller() {
   local componentPath="$1/controller"
   local javaAppPackagePath="$2"
+  local javaDomainPackagePath="$2.domain"
   local componentName="$3"
   local componentNameAsCamel="$4"
   local isEmptyClasses="$5"
@@ -22,11 +23,11 @@ function create_controller() {
     touch "${componentPath}/${componentName}Controller.java"
   else
     cat > "${componentPath}/${componentName}Controller.java" <<EOF
-package ${javaAppPackagePath}.${componentNameAsCamel}.controller;
+package ${javaDomainPackagePath}.${componentNameAsCamel}.controller;
 
 import ${javaAppPackagePath}._common.config.OpenApiConfig;
 import ${javaAppPackagePath}._common.controller.CommonController;
-import ${javaAppPackagePath}.${componentNameAsCamel}.service.${componentName}Service;
+import $javaDomainPackagePath}.${componentNameAsCamel}.service.${componentName}Service;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;

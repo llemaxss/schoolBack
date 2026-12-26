@@ -40,7 +40,7 @@ function _create_response_models() {
 
 function _create_request_create_model() {
   local componentPath="$1"
-  local javaAppPackagePath="$2"
+  local javaDomainPackagePath="$2.domain"
   local componentName="$3"
   local componentNameAsCamel="$4"
   local componentNameByWords="$5"
@@ -52,7 +52,7 @@ function _create_request_create_model() {
     touch "${componentPath}/${componentName}CreateModel.java"
   else
     cat > "${componentPath}/${componentName}CreateModel.java" <<EOF
-package ${javaAppPackagePath}.${componentNameAsCamel}.model.request;
+package ${javaDomainPackagePath}.${componentNameAsCamel}.model.request;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Getter;
@@ -73,7 +73,7 @@ EOF
 
 function _create_request_update_model() {
   local componentPath="$1"
-  local javaAppPackagePath="$2"
+  local javaDomainPackagePath="$2.domain"
   local componentName="$3"
   local componentNameAsCamel="$4"
   local componentNameByWords="$5"
@@ -85,7 +85,7 @@ function _create_request_update_model() {
     touch "${componentPath}/${componentName}UpdateModel.java"
   else
     cat > "${componentPath}/${componentName}UpdateModel.java" <<EOF
-package ${javaAppPackagePath}.${componentNameAsCamel}.model.request;
+package ${javaDomainPackagePath}.${componentNameAsCamel}.model.request;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Getter;
@@ -107,6 +107,7 @@ EOF
 function _create_response_id_model() {
   local componentPath="$1"
   local javaAppPackagePath="$2"
+  local javaDomainPackagePath="$2.domain"
   local componentName="$3"
   local componentNameAsCamel="$4"
   local componentNameByWords="$5"
@@ -118,7 +119,7 @@ function _create_response_id_model() {
     touch "${componentPath}/${componentName}IdModel.java"
   else
     cat > "${componentPath}/${componentName}IdModel.java" <<EOF
-package ${javaAppPackagePath}.${componentNameAsCamel}.model.response;
+package ${javaDomainPackagePath}.${componentNameAsCamel}.model.response;
 
 import ${javaAppPackagePath}._common.model.response.CommonEntityIdModel;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -141,6 +142,7 @@ EOF
 function _create_response_model() {
   local componentPath="$1"
   local javaAppPackagePath="$2"
+  local javaDomainPackagePath="$2.domain"
   local componentName="$3"
   local componentNameAsCamel="$4"
   local componentNameByWords="$5"
@@ -152,7 +154,7 @@ function _create_response_model() {
     touch "${componentPath}/${componentName}Model.java"
   else
     cat > "${componentPath}/${componentName}Model.java" <<EOF
-package ${javaAppPackagePath}.${componentNameAsCamel}.model.response;
+package ${javaDomainPackagePath}.${componentNameAsCamel}.model.response;
 
 import ${javaAppPackagePath}._common.model.response.CommonEntityModel;
 import io.swagger.v3.oas.annotations.media.Schema;

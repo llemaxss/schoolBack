@@ -29,7 +29,7 @@ function init_component() {
   local pathPart
   pathPart=$(_convert_dots_to_slashes "${javaAppPackagePath}")
 
-  local componentPath="src/main/java/${pathPart}/${componentNameAsCamel}"
+  local componentPath="src/main/java/${pathPart}/domain/${componentNameAsCamel}"
 
   echo "Starting component '${componentName}' creation..."
 

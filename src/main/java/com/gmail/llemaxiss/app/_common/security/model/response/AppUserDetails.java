@@ -1,7 +1,7 @@
 package com.gmail.llemaxiss.app._common.security.model.response;
 
-import com.gmail.llemaxiss.app.user.entity.User;
-import com.gmail.llemaxiss.app.user.util.UserUtil;
+import com.gmail.llemaxiss.app.domain.user.entity.User;
+import com.gmail.llemaxiss.app.domain.user.util.UserUtil;
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import org.springframework.security.core.GrantedAuthority;

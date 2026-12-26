@@ -1,7 +1,7 @@
 package com.gmail.llemaxiss.app._common.repository;
 
 import com.gmail.llemaxiss.app._common.entity.CommonEntity;
-import com.gmail.llemaxiss.app.user.util.UserUtil;
+import com.gmail.llemaxiss.app.domain.user.util.UserUtil;
 import jakarta.persistence.EntityManager;
 import jakarta.validation.constraints.NotNull;
 import org.springframework.data.jpa.repository.support.JpaEntityInformation;

@@ -1,7 +1,7 @@
 package com.gmail.llemaxiss.app._common.hibernateFilter.component;
 
 import com.gmail.llemaxiss.app._common.hibernateFilter.util.softDelete.SoftDeletedHibernateFilterConstants;
-import com.gmail.llemaxiss.app.user.hibernateFilter.util.activity.ActivityFilterConstants;
+import com.gmail.llemaxiss.app.domain.user.hibernateFilter.util.activity.ActivityFilterConstants;
 import jakarta.persistence.EntityManager;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;

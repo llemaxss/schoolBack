@@ -1,6 +1,6 @@
 package com.gmail.llemaxiss.app._common.security.annotation;
 
-import com.gmail.llemaxiss.app.permission.enums.Permission;
+import com.gmail.llemaxiss.app.domain.permission.enums.Permission;
 
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;

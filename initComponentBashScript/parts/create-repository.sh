@@ -3,6 +3,7 @@
 function create_repository() {
   local componentPath="$1/repository"
   local javaAppPackagePath="$2"
+  local javaDomainPackagePath="$2.domain"
   local componentName="$3"
   local componentNameAsCamel="$4"
   local isEmptyClasses="$5"
@@ -13,10 +14,10 @@ function create_repository() {
     touch "${componentPath}/${componentName}Repository.java"
   else
     cat > "${componentPath}/${componentName}Repository.java" <<EOF
-package ${javaAppPackagePath}.${componentNameAsCamel}.repository;
+package ${javaDomainPackagePath}.${componentNameAsCamel}.repository;
 
 import ${javaAppPackagePath}._common.repository.CommonRepository;
-import ${javaAppPackagePath}.${componentNameAsCamel}.entity.${componentName};
+import ${javaDomainPackagePath}.${componentNameAsCamel}.entity.${componentName};
 import org.springframework.stereotype.Repository;
 
 @Repository

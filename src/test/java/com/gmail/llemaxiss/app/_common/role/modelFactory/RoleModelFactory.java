@@ -1,9 +1,9 @@
 package com.gmail.llemaxiss.app._common.role.modelFactory;
 
-import com.gmail.llemaxiss.app.role.entity.Role;
-import com.gmail.llemaxiss.app.role.enums.RoleType;
-import com.gmail.llemaxiss.app.role.model.request.RoleCreateModel;
-import com.gmail.llemaxiss.app.role.model.request.RoleUpdateModel;
+import com.gmail.llemaxiss.app.domain.role.entity.Role;
+import com.gmail.llemaxiss.app.domain.role.enums.RoleType;
+import com.gmail.llemaxiss.app.domain.role.model.request.RoleCreateModel;
+import com.gmail.llemaxiss.app.domain.role.model.request.RoleUpdateModel;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 

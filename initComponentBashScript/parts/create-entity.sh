@@ -3,6 +3,7 @@
 function create_entity() {
   local componentPath="$1/entity"
   local javaAppPackagePath="$2"
+  local javaDomainPackagePath="$2.domain"
   local componentName="$3"
   local componentNameAsCamel="$4"
   local isEmptyClasses="$5"
@@ -16,7 +17,7 @@ function create_entity() {
     touch "${componentPath}/${componentName}.java"
   else
     cat > "${componentPath}/${componentName}.java" <<EOF
-package ${javaAppPackagePath}.${componentNameAsCamel}.entity;
+package ${javaDomainPackagePath}.${componentNameAsCamel}.entity;
 
 import ${javaAppPackagePath}._common.entity.CommonEntity;
 import jakarta.persistence.Entity;

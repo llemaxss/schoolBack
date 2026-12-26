@@ -1,8 +1,8 @@
 package com.gmail.llemaxiss.app._common.security.component;
 
-import com.gmail.llemaxiss.app.permission.enums.Permission;
-import com.gmail.llemaxiss.app.role.enums.RoleType;
-import com.gmail.llemaxiss.app.user.util.UserUtil;
+import com.gmail.llemaxiss.app.domain.permission.enums.Permission;
+import com.gmail.llemaxiss.app.domain.role.enums.RoleType;
+import com.gmail.llemaxiss.app.domain.user.util.UserUtil;
 import jakarta.validation.constraints.NotNull;
 import org.springframework.stereotype.Component;
 

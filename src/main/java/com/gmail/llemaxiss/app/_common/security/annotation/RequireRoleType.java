@@ -1,6 +1,6 @@
 package com.gmail.llemaxiss.app._common.security.annotation;
 
-import com.gmail.llemaxiss.app.role.enums.RoleType;
+import com.gmail.llemaxiss.app.domain.role.enums.RoleType;
 
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;

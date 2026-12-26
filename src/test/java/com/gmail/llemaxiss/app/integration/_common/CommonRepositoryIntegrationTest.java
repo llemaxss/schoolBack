@@ -2,8 +2,8 @@ package com.gmail.llemaxiss.app.integration._common;
 
 import com.gmail.llemaxiss.app._common.hibernateFilter.component.HibernateFilterManager;
 import com.gmail.llemaxiss.app._common.user.modelFactory.UserModelFactory;
-import com.gmail.llemaxiss.app.user.entity.User;
-import com.gmail.llemaxiss.app.user.repository.UserRepository;
+import com.gmail.llemaxiss.app.domain.user.entity.User;
+import com.gmail.llemaxiss.app.domain.user.repository.UserRepository;
 import jakarta.validation.constraints.NotBlank;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;

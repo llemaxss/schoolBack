@@ -1,12 +1,12 @@
 package com.gmail.llemaxiss.app._common.userContact.modelFactory;
 
-import com.gmail.llemaxiss.app._common.userPorfile.modelFactory.UserProfileModelFactory;
-import com.gmail.llemaxiss.app.userContact.entity.UserContact;
-import com.gmail.llemaxiss.app.userContact.enums.ContactType;
-import com.gmail.llemaxiss.app.userContact.model.request.UserContactCreateModel;
-import com.gmail.llemaxiss.app.userContact.model.request.UserContactUpdateModel;
-import com.gmail.llemaxiss.app.userProfile.entity.UserProfile;
-import com.gmail.llemaxiss.app.userProfile.model.response.UserProfileIdModel;
+import com.gmail.llemaxiss.app._common.userProfile.modelFactory.UserProfileModelFactory;
+import com.gmail.llemaxiss.app.domain.userContact.entity.UserContact;
+import com.gmail.llemaxiss.app.domain.userContact.enums.ContactType;
+import com.gmail.llemaxiss.app.domain.userContact.model.request.UserContactCreateModel;
+import com.gmail.llemaxiss.app.domain.userContact.model.request.UserContactUpdateModel;
+import com.gmail.llemaxiss.app.domain.userProfile.entity.UserProfile;
+import com.gmail.llemaxiss.app.domain.userProfile.model.response.UserProfileIdModel;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 

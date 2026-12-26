@@ -3,6 +3,7 @@
 function create_mapper() {
   local componentPath="$1/mapper"
   local javaAppPackagePath="$2"
+  local javaDomainPackagePath="$2.domain"
   local componentName="$3"
   local componentNameAsCamel="$4"
   local isEmptyClasses="$5"
@@ -13,14 +14,14 @@ function create_mapper() {
     touch "${componentPath}/${componentName}Mapper.java"
   else
     cat > "${componentPath}/${componentName}Mapper.java" <<EOF
-package ${javaAppPackagePath}.${componentNameAsCamel}.mapper;
+package ${javaDomainPackagePath}.${componentNameAsCamel}.mapper;
 
 import ${javaAppPackagePath}._common.mapper.CommonMapper;
-import ${javaAppPackagePath}.${componentNameAsCamel}.entity.${componentName};
-import ${javaAppPackagePath}.${componentNameAsCamel}.model.request.${componentName}CreateModel;
-import ${javaAppPackagePath}.${componentNameAsCamel}.model.request.${componentName}UpdateModel;
-import ${javaAppPackagePath}.${componentNameAsCamel}.model.response.${componentName}IdModel;
-import ${javaAppPackagePath}.${componentNameAsCamel}.model.response.${componentName}Model;
+import ${javaDomainPackagePath}.${componentNameAsCamel}.entity.${componentName};
+import ${javaDomainPackagePath}.${componentNameAsCamel}.model.request.${componentName}CreateModel;
+import ${javaDomainPackagePath}.${componentNameAsCamel}.model.request.${componentName}UpdateModel;
+import ${javaDomainPackagePath}.${componentNameAsCamel}.model.response.${componentName}IdModel;
+import ${javaDomainPackagePath}.${componentNameAsCamel}.model.response.${componentName}Model;
 import jakarta.validation.constraints.NotNull;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;

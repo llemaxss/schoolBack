@@ -2,7 +2,7 @@
 
 # Project structure
 
-All packages live under `com.gmail.llemaxiss.app`.
+All packages live under `com.gmail.llemaxiss.app` (domains also in `domain` sub-package)
 
 `_common` - shared infrastructure (the core of the project)
 
@@ -27,7 +27,6 @@ Standard domain layout:
 - `controller/`,
 - `entity/`,
 - `enums/`,
-- `manager/` (interface + `*ManagerImpl`, only when a scenario over several entities is needed).
 - `mapper/`,
 - `model/request/`,
 - `model/response/`,
@@ -42,14 +41,13 @@ checks and rules. It lives in `service/`.
 A **manager** (`XManager`) is a collection of services: a scenario that touches several entities,
 or a place where services that would otherwise depend on each other in a cycle can be safely
 connected. A manager has no entity or repository of its own and works only through services.
-It lives in `manager/`; the name has no `Service` suffix, although it is a Spring bean (`@Service`)
-all the same.
+
+Managers live in the `manager` folder in the root of the project.
 
 Rules:
 
-- A manager depends on services, a service never depends on a manager.
-- Services of different entities must not depend on each other in a cycle. If service A already
-  calls service B, a call back from B to A is a scenario for a manager.
-- The data of an entity is changed only by its own service. A manager does not use repositories.
-- The controller calls the manager wherever the whole scenario is needed. Calling a service
-  directly, bypassing the manager, skips part of the scenario.
+- Managers can call services and other managers.
+- Services can call other services only for methods like `check/has/get/find` and the like,
+  that is, methods that do not change the data of the dependent entities.
+- A manager is created for each entity that owns a relation. If the relation is two-sided
+  (many-to-many), there will be 2 separate managers.

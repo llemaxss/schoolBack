@@ -2,8 +2,8 @@ package com.gmail.llemaxiss.app.unit._common;
 
 import com.gmail.llemaxiss.app._common.component.AppProperty;
 import com.gmail.llemaxiss.app._common.security.component.AccessChecker;
-import com.gmail.llemaxiss.app.permission.enums.Permission;
-import com.gmail.llemaxiss.app.role.enums.RoleType;
+import com.gmail.llemaxiss.app.domain.permission.enums.Permission;
+import com.gmail.llemaxiss.app.domain.role.enums.RoleType;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;

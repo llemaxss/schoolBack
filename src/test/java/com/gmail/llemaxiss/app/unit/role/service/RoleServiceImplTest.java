@@ -2,11 +2,11 @@ package com.gmail.llemaxiss.app.unit.role.service;
 
 import com.gmail.llemaxiss.app._common.enums.ErrorCode;
 import com.gmail.llemaxiss.app._common.exception.model.response.CommonException;
-import com.gmail.llemaxiss.app.role.entity.Role;
-import com.gmail.llemaxiss.app.role.model.request.RoleCreateModel;
-import com.gmail.llemaxiss.app.role.model.request.RoleUpdateModel;
-import com.gmail.llemaxiss.app.role.repository.RoleRepository;
-import com.gmail.llemaxiss.app.role.service.RoleServiceImpl;
+import com.gmail.llemaxiss.app.domain.role.entity.Role;
+import com.gmail.llemaxiss.app.domain.role.model.request.RoleCreateModel;
+import com.gmail.llemaxiss.app.domain.role.model.request.RoleUpdateModel;
+import com.gmail.llemaxiss.app.domain.role.repository.RoleRepository;
+import com.gmail.llemaxiss.app.domain.role.service.RoleServiceImpl;
 import com.gmail.llemaxiss.app.unit._common.CommonServiceImplTest;
 import com.gmail.llemaxiss.app._common.role.modelFactory.RoleModelFactory;
 import org.junit.jupiter.api.BeforeEach;

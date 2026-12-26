@@ -2,9 +2,9 @@ package com.gmail.llemaxiss.app._common.security.component.jwt;
 
 import com.gmail.llemaxiss.app._common.security.config.SecurityConfig;
 import com.gmail.llemaxiss.app._common.security.util.SecurityUtil;
-import com.gmail.llemaxiss.app.appInfo.controller.AppInfoController;
-import com.gmail.llemaxiss.app.auth.controller.AuthController;
-import com.gmail.llemaxiss.app.user.service.UserService;
+import com.gmail.llemaxiss.app.domain.appInfo.controller.AppInfoController;
+import com.gmail.llemaxiss.app.domain.auth.controller.AuthController;
+import com.gmail.llemaxiss.app.domain.user.service.UserService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;

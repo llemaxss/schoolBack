@@ -1,9 +1,9 @@
 package com.gmail.llemaxiss.app._common.user.modelFactory;
 
-import com.gmail.llemaxiss.app.user.entity.User;
-import com.gmail.llemaxiss.app.user.model.request.UserCreateModel;
-import com.gmail.llemaxiss.app.user.model.request.UserUpdateModel;
-import com.gmail.llemaxiss.app.user.model.response.UserIdModel;
+import com.gmail.llemaxiss.app.domain.user.entity.User;
+import com.gmail.llemaxiss.app.domain.user.model.request.UserCreateModel;
+import com.gmail.llemaxiss.app.domain.user.model.request.UserUpdateModel;
+import com.gmail.llemaxiss.app.domain.user.model.response.UserIdModel;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
