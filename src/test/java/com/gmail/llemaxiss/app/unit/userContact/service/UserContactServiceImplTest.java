@@ -1100,6 +1100,53 @@ public class UserContactServiceImplTest extends CommonServiceImplTest {
         .delete(userContact);
     }
     
+    @Test
+    public void deleteByUserProfileIdSuccessfully() {
+      UUID userProfileId = UUID.randomUUID();
+      
+      UserContact phoneUserContact = UserContactModelFactory.ivanPhoneEntity();
+      UserContact emailUserContact = UserContactModelFactory.ivanEmailEntity();
+      
+      doReturn(
+        List.of(phoneUserContact, emailUserContact)
+      )
+        .when(userContactService)
+        .getUserContactsByUserProfileId(userProfileId);
+      
+      userContactService.deleteUserContactsByUserProfileId(userProfileId);
+      
+      verify(
+        userContactRepository
+      )
+        .delete(phoneUserContact);
+      
+      verify(
+        userContactRepository
+      )
+        .delete(emailUserContact);
+    }
+    
+    @Test
+    public void deleteByUserProfileIdWhenNoContacts() {
+      UUID userProfileId = UUID.randomUUID();
+      
+      doReturn(
+        List.of()
+      )
+        .when(userContactService)
+        .getUserContactsByUserProfileId(userProfileId);
+      
+      userContactService.deleteUserContactsByUserProfileId(userProfileId);
+      
+      verify(
+        userContactRepository,
+        never()
+      )
+        .delete(
+          any(UserContact.class)
+        );
+    }
+    
   }
   //endregion Delete
   

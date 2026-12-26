@@ -6,9 +6,7 @@ import org.mockito.Mock;
 
 import java.lang.reflect.Field;
 
-public abstract class CommonServiceImplTest {
-  
-  protected static final String ERROR_CODE_FIELD = "errorCode";
+public abstract class CommonServiceImplTest extends CommonImplTest {
   
   @Mock
   protected EntityManager em;
