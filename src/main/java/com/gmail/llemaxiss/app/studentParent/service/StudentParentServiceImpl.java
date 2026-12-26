@@ -124,6 +124,32 @@ public class StudentParentServiceImpl extends CommonService implements StudentPa
     log.info("StudentParent deleted successfully with id: {}", id);
   }
   
+  /**
+   * {@inheritDoc}
+   */
+  @Override
+  @Transactional
+  public void deleteStudentParentsByStudentId(@NotNull UUID studentId) {
+    List<StudentParent> studentParents = studentParentRepository.findAllByStudentId(studentId);
+    
+    studentParents.forEach(this::removeStudentParent);
+  }
+  
+  /**
+   * {@inheritDoc}
+   */
+  @Override
+  @Transactional
+  public void deleteStudentParentsByParentId(@NotNull UUID parentId) {
+    List<StudentParent> studentParents = studentParentRepository.findAllByParentId(parentId);
+    
+    studentParents.forEach(this::removeStudentParent);
+  }
+  
+  private void removeStudentParent(@NotNull StudentParent studentParent) {
+    studentParentRepository.delete(studentParent);
+  }
+  
   private void checkStudentParentNotExists(@NotNull UUID studentId, @NotNull UUID parentId) {
     boolean isExists = studentParentRepository.existsByStudentIdAndParentId(studentId, parentId);
     

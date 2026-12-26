@@ -58,4 +58,18 @@ public interface StudentParentService {
    */
   void deleteStudentParent(@NotNull UUID id);
   
+  /**
+   * Deletes all {@link StudentParent} links of the student
+   *
+   * @param studentId the student id
+   */
+  void deleteStudentParentsByStudentId(@NotNull UUID studentId);
+  
+  /**
+   * Deletes all {@link StudentParent} links of the parent
+   *
+   * @param parentId the parent id
+   */
+  void deleteStudentParentsByParentId(@NotNull UUID parentId);
+  
 }

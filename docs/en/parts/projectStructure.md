@@ -27,8 +27,29 @@ Standard domain layout:
 - `controller/`,
 - `entity/`,
 - `enums/`,
+- `manager/` (interface + `*ManagerImpl`, only when a scenario over several entities is needed).
 - `mapper/`,
 - `model/request/`,
 - `model/response/`,
 - `repository/`,
 - `service/` (interface + `*ServiceImpl`).
+
+## Service and manager
+
+A **service** (`XService`) is a unit of work over a single entity: its own repository, its own
+checks and rules. It lives in `service/`.
+
+A **manager** (`XManager`) is a collection of services: a scenario that touches several entities,
+or a place where services that would otherwise depend on each other in a cycle can be safely
+connected. A manager has no entity or repository of its own and works only through services.
+It lives in `manager/`; the name has no `Service` suffix, although it is a Spring bean (`@Service`)
+all the same.
+
+Rules:
+
+- A manager depends on services, a service never depends on a manager.
+- Services of different entities must not depend on each other in a cycle. If service A already
+  calls service B, a call back from B to A is a scenario for a manager.
+- The data of an entity is changed only by its own service. A manager does not use repositories.
+- The controller calls the manager wherever the whole scenario is needed. Calling a service
+  directly, bypassing the manager, skips part of the scenario.
